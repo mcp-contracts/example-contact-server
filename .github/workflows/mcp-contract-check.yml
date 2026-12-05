@@ -5,6 +5,7 @@ on:
     paths:
       - "server.js"
       - "package.json"
+      - "package-lock.json"
       - "mcpcontracts.json"
       - "mcp.json"
       - "contracts/baseline.mcpc.json"
