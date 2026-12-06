@@ -43,6 +43,9 @@ describe("boundary inputs", () => {
   it("server handles edge case inputs gracefully", async () => {
     const results = await runBoundaryTests(server.getConnection(), contract, {
       callTimeoutMs: 5000,
+      // Boundary tests really call each tool. That is fine here: this demo
+      // server keeps nothing. Never set this against a real server.
+      includeUnsafeTools: true,
     });
     const crashes = results.filter((r) => r.status === "fail");
     // Log any failures for debugging
